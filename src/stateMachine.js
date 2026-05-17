@@ -1,0 +1,28 @@
+export const STATES = {
+  NEW: "NEW",
+  REQUEST_ACCEPTED: "REQUEST_ACCEPTED",
+  RESOURCE_RESERVED: "RESOURCE_RESERVED",
+  ACCESS_GRANTED: "ACCESS_GRANTED",
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  COMPENSATED: "COMPENSATED"
+};
+
+const transitions = {
+  [STATES.NEW]: STATES.REQUEST_ACCEPTED,
+  [STATES.REQUEST_ACCEPTED]: STATES.RESOURCE_RESERVED,
+  [STATES.RESOURCE_RESERVED]: STATES.ACCESS_GRANTED,
+  [STATES.ACCESS_GRANTED]: STATES.COMPLETED
+};
+
+export function getNextState(currentState) {
+  return transitions[currentState] ?? null;
+}
+
+export function getCompensationState(currentState) {
+  if (currentState === STATES.RESOURCE_RESERVED) {
+    return STATES.COMPENSATED;
+  }
+
+  return STATES.FAILED;
+}
